@@ -74,6 +74,13 @@
     max-width: 520px;
     margin: 0 auto;
   }
+  .hero-join-prompt {
+    margin: 24px auto 10px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--white);
+  }
   .hero-join-note {
     max-width: 490px;
     margin: 8px auto 0;
@@ -97,7 +104,6 @@
     justify-content: center;
     gap: 8px;
     min-height: 44px;
-    margin-top: 24px;
     padding: 10px 18px;
     border-radius: 8px;
     background: var(--white);
@@ -410,17 +416,33 @@
   }
 
   /* ── MOBILE ── */
+  .mobile-filter-button, .mobile-filter-actions { display: none; }
   @media (max-width: 768px) {
     .hero-shell .hero { padding: 56px 20px; }
     .hero-headline { font-size: 38px; }
     .board-layout { margin-top: 28px; grid-template-columns: 1fr; }
-    .sidebar { padding: 12px 20px; border-right: 0; border-bottom: var(--rule-thin); }
-    .sidebar-section:not(.sidebar-work-setting) { display: none; }
-    .sidebar-work-setting { margin-bottom: 0; }
+    .sidebar { padding: 16px 20px 20px; border-right: 0; border-bottom: var(--rule-thin); }
+    .sidebar-section { margin-bottom: 20px; }
+    .sidebar-title { margin-bottom: 8px; }
+    .board-layout .sidebar-opt { min-height: 44px; font-size: 13px; }
+    .mobile-filter-actions { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+    .mobile-filter-button, .mobile-filter-clear {
+      min-height: 44px;
+      padding: 0 10px;
+      border: 1px solid var(--board-line);
+      border-radius: 8px;
+      background: var(--board-surface);
+      color: var(--white);
+      font: 600 13px 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+    }
+    .mobile-filter-button { display: inline-flex; align-items: center; }
+    .mobile-filter-clear:disabled { color: var(--board-muted); cursor: default; }
     .job-row { grid-template-columns: 1fr; gap: 14px; padding: 20px; }
     .job-right { align-items: flex-start; flex-direction: row; justify-content: space-between; }
-    .job-list-header { padding: 16px 20px; grid-template-columns: 1fr auto; gap: 12px; }
+    .job-list-header { padding: 16px 20px; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; }
     .job-list-header .search-wrap { grid-column: 1 / -1; grid-row: 1; }
+    .job-sort { min-height: 44px; }
     .search-input { font-size: 16px; }
     footer { margin-top: 24px; flex-direction: column; gap: 14px; padding: 20px; }
   }
@@ -439,7 +461,8 @@
       <div class="hero-eyebrow">PIPELINE_01 Jobs</div>
       <h1 class="hero-headline">Boston Tech Sales Jobs, Without The Noise.</h1>
       <p class="hero-sub">Sales roles with direct links to employer postings.</p>
-      <a href="https://pipeline01.com/apply.html" class="hero-join-btn" target="_blank" rel="noopener">Join the Talent Network <span aria-hidden="true">&rarr;</span></a>
+      <p class="hero-join-prompt">Want new jobs in your inbox?</p>
+      <a href="https://pipeline01.com/apply.html" class="hero-join-btn" target="_blank" rel="noopener">Join Our Talent Network <span aria-hidden="true">&rarr;</span></a>
       <p class="hero-join-note">Free for sales professionals.</p>
     </div>
   </div>
@@ -449,7 +472,10 @@
 <div class="board-layout">
 
   <!-- SIDEBAR -->
-  <aside class="sidebar">
+  <aside class="sidebar" id="jobFilters" aria-label="Job filters">
+    <div class="mobile-filter-actions">
+      <button class="mobile-filter-clear" id="clearJobFilters" type="button" disabled>Clear all</button>
+    </div>
     <div class="sidebar-section sidebar-work-setting" role="group" aria-labelledby="work-setting-title">
       <div class="sidebar-title" id="work-setting-title">Work Setting</div>
       <button class="sidebar-opt active" type="button" aria-pressed="true" onclick="setWorkSetting('', this)">All Work Settings</button>
@@ -486,6 +512,7 @@
         <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <input class="search-input" id="jobSearch" type="search" aria-label="Search jobs or companies" placeholder="Search jobs or companies" oninput="filterJobs()">
       </label>
+      <button class="mobile-filter-button" id="toggleJobFilters" type="button" aria-expanded="false" aria-controls="jobFilters">Filters</button>
       <select class="job-sort" id="jobSort" aria-label="Sort jobs" onchange="changeJobSort()">
         <option value="recent">Most Recent</option>
         <option value="company">Company A–Z</option>
@@ -611,11 +638,43 @@ const jobEntries = jobs.flatMap(job => {
 });
 const pageSize = 25;
 const jobResults = document.getElementById('jobsContainer');
+const filterPanel = document.getElementById('jobFilters');
+const filterToggle = document.getElementById('toggleJobFilters');
+const clearFiltersButton = document.getElementById('clearJobFilters');
+const mobileBoard = window.matchMedia('(max-width: 768px)');
 const facetFilters = new Map();
 let currentJobPage = 1;
 let currentSort = 'recent';
 let currentWorkSetting = '';
 let currentSearch = '';
+
+function layoutJobFilters() {
+  if (mobileBoard.matches) {
+    jobResults.before(filterPanel);
+    filterPanel.hidden = filterToggle.getAttribute('aria-expanded') !== 'true';
+  } else {
+    jobResults.closest('.board-layout').prepend(filterPanel);
+    filterPanel.hidden = false;
+  }
+}
+
+filterToggle.addEventListener('click', () => {
+  const open = filterToggle.getAttribute('aria-expanded') === 'true';
+  filterToggle.setAttribute('aria-expanded', String(!open));
+  filterPanel.hidden = open;
+});
+mobileBoard.addEventListener('change', layoutJobFilters);
+layoutJobFilters();
+
+clearFiltersButton.addEventListener('click', () => {
+  currentWorkSetting = '';
+  facetFilters.clear();
+  filterPanel.querySelectorAll('.sidebar-section').forEach(group => {
+    selectFilterOption(group.querySelector('.sidebar-opt'));
+  });
+  filterToggle.focus();
+  resetJobPage();
+});
 
 function renderCompany(container, job, metadata) {
   const logo = document.createElement('span');
@@ -688,19 +747,23 @@ function renderJobCard(entry) {
   return row;
 }
 
-function setWorkSetting(setting, button) {
-  currentWorkSetting = setting;
+function selectFilterOption(button) {
   button.parentElement.querySelectorAll('.sidebar-opt').forEach(option => {
     const selected = option === button;
     option.setAttribute('aria-pressed', String(selected));
     option.classList.toggle('active', selected);
   });
+}
+
+function setWorkSetting(setting, button) {
+  currentWorkSetting = setting;
+  selectFilterOption(button);
   resetJobPage();
 }
 
 function sideFilter(val, el) {
   const group = el.parentElement;
-  group.querySelectorAll('.sidebar-opt').forEach(o => o.classList.toggle('active', o === el));
+  selectFilterOption(el);
   if (val.startsWith('all-')) facetFilters.delete(group);
   else facetFilters.set(group, val);
   resetJobPage();
@@ -758,6 +821,9 @@ function alternateRecentCompanies(entries) {
 }
 
 function applyFilters() {
+  const activeCount = facetFilters.size + Number(Boolean(currentWorkSetting));
+  filterToggle.textContent = activeCount ? 'Filters (' + activeCount + ')' : 'Filters';
+  clearFiltersButton.disabled = activeCount === 0;
   const facets = [...facetFilters.values()];
   const matches = jobEntries.filter(entry => entry.search.includes(currentSearch)
     && facets.every(facet => entry.search.includes(facet))
