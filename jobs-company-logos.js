@@ -53,5 +53,16 @@ const jobCompanyLogos = {
   "Tomorrow.io": "assets/images/job-companies/tomorrow-io.png",
   "Topsort": "assets/images/job-companies/topsort.png",
   "Tulip Interfaces": "assets/images/job-companies/tulip-interfaces.png",
-  "Waters": "assets/images/job-companies/waters.jpg"
+  "Waters": "assets/images/job-companies/waters.jpg",
+  "Starburst": "assets/images/job-companies/starburst.png",
+  "Unframe": "assets/images/job-companies/unframe.png",
+  "Axon": "assets/images/job-companies/axon.png",
+  "Allego": "assets/images/job-companies/allego.png",
+  "OpenTable": "assets/images/job-companies/opentable.ico",
+  "Everpure": "assets/images/job-companies/everpure.ico",
+  "PointFive": "assets/images/job-companies/pointfive.png",
+  "CreatorIQ": "assets/images/job-companies/creatoriq.svg",
+  "Applause": "assets/images/job-companies/applause.png",
+  "Geordie AI": "assets/images/job-companies/geordie-ai.png",
+  "Amplitude": "assets/images/job-companies/amplitude.png"
 };
