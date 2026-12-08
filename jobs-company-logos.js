@@ -64,5 +64,12 @@ const jobCompanyLogos = {
   "CreatorIQ": "assets/images/job-companies/creatoriq.svg",
   "Applause": "assets/images/job-companies/applause.png",
   "Geordie AI": "assets/images/job-companies/geordie-ai.png",
-  "Amplitude": "assets/images/job-companies/amplitude.png"
+  "Amplitude": "assets/images/job-companies/amplitude.png",
+  "AcuityMD": "assets/images/job-companies/acuitymd.png",
+  "Tines": "assets/images/job-companies/tines.png",
+  "Descope": "assets/images/job-companies/descope.ico",
+  "Protex AI": "assets/images/job-companies/protex-ai.png",
+  "CodeRabbit": "assets/images/job-companies/coderabbit.png",
+  "Delinea": "assets/images/job-companies/delinea.png",
+  "BLP Digital": "assets/images/job-companies/blp-digital.png"
 };
