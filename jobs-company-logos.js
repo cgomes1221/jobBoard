@@ -121,5 +121,22 @@ const jobCompanyLogos = {
   "Zoomlogi": "assets/images/job-companies/zoomlogi.png",
   "Logz.io": "assets/images/job-companies/logz-io.png",
   "Tusker": "assets/images/job-companies/tusker.png",
-  "Mira Mace": "assets/images/job-companies/mira-mace.png"
+  "Mira Mace": "assets/images/job-companies/mira-mace.png",
+  "Airlock Digital": "assets/images/job-companies/airlock-digital.png",
+  "Tenstorrent": "assets/images/job-companies/tenstorrent.png",
+  "IANS": "assets/images/job-companies/ians.png",
+  "Attain": "assets/images/job-companies/attain.png",
+  "Pointr": "assets/images/job-companies/pointr.ico",
+  "Perk": "assets/images/job-companies/perk.png",
+  "vCluster Labs": "assets/images/job-companies/vcluster-labs.png",
+  "TENEX.AI": "assets/images/job-companies/tenex-ai.png",
+  "Great Gray Group": "assets/images/job-companies/great-gray-group.png",
+  "Belisar": "assets/images/job-companies/belisar.png",
+  "UpGuard": "assets/images/job-companies/upguard.svg",
+  "adjoe": "assets/images/job-companies/adjoe.png",
+  "Profound": "assets/images/job-companies/profound.png",
+  "iCOUNTER": "assets/images/job-companies/icounter.jpg",
+  "Laminar": "assets/images/job-companies/laminar.png",
+  "BlueCat": "assets/images/job-companies/bluecat.png",
+  "Box": "assets/images/job-companies/box.png"
 };
