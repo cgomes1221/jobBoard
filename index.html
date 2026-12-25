@@ -43,7 +43,10 @@
     color: var(--white);
   }
   .hero-shell .hero {
-    padding: 80px 24px;
+    display: grid;
+    align-content: center;
+    min-height: 360px;
+    padding: 32px 24px 64px;
     max-width: 1200px;
     margin: 0 auto;
     text-align: center;
@@ -63,41 +66,32 @@
     letter-spacing: 0;
     line-height: 1.05;
     max-width: 780px;
-    margin: 0 auto 16px;
+    margin: 0 auto;
     text-wrap: balance;
   }
   .hero-sub {
+    max-width: 620px;
+    margin: 14px auto 0;
     font-size: 18px;
     font-weight: 500;
-    color: rgba(255,255,255,0.96);
     line-height: 1.55;
-    max-width: 520px;
-    margin: 0 auto;
-  }
-  .hero-join-note {
-    max-width: 490px;
-    margin: 8px auto 0;
-    font-size: 13px;
-    line-height: 1.5;
-    color: rgba(255,255,255,0.82);
+    color: rgba(255,255,255,0.96);
     text-wrap: balance;
   }
-  .hero-join-btn {
+  .hero-join-btn,
+  .talent-promo-example-link {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 9px;
-    font-weight: 400;
-    letter-spacing: 0.13em;
+    font-size: 12px;
+    font-weight: 700;
     text-transform: uppercase;
   }
   .hero-join-btn {
-    font-size: 12px;
-    font-weight: 700;
+    letter-spacing: 0.13em;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     min-height: 44px;
-    margin-top: 24px;
     padding: 10px 18px;
     border-radius: 8px;
     background: var(--white);
@@ -195,6 +189,69 @@
 
   /* ── JOB LIST ── */
   .job-list { padding: 0; }
+  .talent-promo {
+    margin: 16px 20px;
+    padding: 20px;
+    border: 1px solid var(--action-edge, #087f5b);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--action-tint-dark, #173324) 60%, var(--black));
+    color: var(--white);
+  }
+  .talent-promo h2 {
+    margin: 0 0 6px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    line-height: 1.3;
+  }
+  .talent-promo p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .talent-promo-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--action-highlight, #86efac);
+    font-size: 14px;
+  }
+  .talent-promo-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .talent-promo .hero-join-btn {
+    display: flex;
+    width: 100%;
+    letter-spacing: 0;
+    text-align: center;
+  }
+  .talent-promo-example-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 4px 12px;
+    border: 1px solid var(--action-outline, #4ade80);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--white);
+    letter-spacing: 0;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .talent-promo-example-link:hover {
+    background-color: color-mix(in srgb, var(--action-outline, #4ade80) 14%, transparent);
+    border-color: var(--action-highlight, #86efac);
+    color: var(--action-highlight, #86efac);
+  }
+  .talent-promo-example-link:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
   .job-list-header {
     padding: 18px 32px;
     border-bottom: var(--rule-thin);
@@ -395,8 +452,11 @@
   /* ── MOBILE ── */
   .mobile-filter-button, .mobile-filter-actions { display: none; }
   @media (max-width: 768px) {
-    .hero-shell .hero { padding: 56px 20px; }
+    .talent-promo-actions { grid-template-columns: minmax(0, 1fr); }
+    .hero-shell .hero { padding: 24px 20px 48px; }
+    .hero-eyebrow { margin-bottom: 8px; }
     .hero-headline { font-size: 38px; }
+    .hero-sub { margin-top: 8px; }
     .board-layout { margin-top: 28px; grid-template-columns: 1fr; }
     .sidebar { padding: 16px 20px 20px; border-right: 0; border-bottom: var(--rule-thin); }
     .sidebar-section { margin-bottom: 20px; }
@@ -422,6 +482,14 @@
     .search-input { font-size: 16px; }
     footer { margin-top: 24px; flex-direction: column; gap: 14px; padding: 20px; }
   }
+  @media (min-width: 600px) and (max-width: 768px) {
+    .hero-shell .hero { min-height: 300px; }
+  }
+  @media (max-width: 360px) {
+    .hero-shell .hero { padding-inline: 12px; }
+    .hero-headline { font-size: 34px; }
+    .hero-sub { font-size: 16px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
@@ -437,8 +505,6 @@
       <div class="hero-eyebrow">PIPELINE_01 Jobs &middot; Updated daily</div>
       <h1 class="hero-headline">Boston Tech Sales Jobs</h1>
       <p class="hero-sub">Find roles directly from employer career pages, days before they reach LinkedIn or Indeed.</p>
-      <a href="https://pipeline01.com/apply.html" class="hero-join-btn" target="_blank" rel="noopener">Join Our Talent Network <span aria-hidden="true">&rarr;</span></a>
-      <p class="hero-join-note">Get new jobs in your inbox. It&rsquo;s free!</p>
     </div>
   </div>
 </div>
@@ -495,12 +561,27 @@
     </div>
 
     <div id="jobsContainer"></div>
-    <p class="job-empty" id="jobEmpty" hidden>No jobs match your search and filters.</p>
     <nav class="job-pagination" id="jobPagination" aria-label="Job results pages" hidden>
       <button type="button" id="previousJobPage" onclick="changeJobPage(-1)">Previous</button>
       <span id="jobPageLabel"></span>
       <button type="button" id="nextJobPage" onclick="changeJobPage(1)">Next</button>
     </nav>
+    <template id="talentPromoTemplate">
+      <section class="talent-promo">
+        <h2>Tired of applying for jobs?</h2>
+        <p>Let hiring teams discover your experience through PIPELINE_01.</p>
+        <ul class="talent-promo-benefits" role="list">
+          <li><span aria-hidden="true">&#10003;</span> Free professional profile</li>
+          <li><span aria-hidden="true">&#10003;</span> Private contact information</li>
+          <li><span aria-hidden="true">&#10003;</span> Receive $100 if hired through us</li>
+        </ul>
+        <div class="talent-promo-actions">
+          <a class="hero-join-btn" href="https://pipeline01.com/apply.html" target="_blank" rel="noopener">Let Employers Find You <span aria-hidden="true">&rarr;</span></a>
+          <a class="talent-promo-example-link" href="https://pipeline01.com/board.html?ref=P-AF530A0A4E" target="_blank" rel="noopener">View an Example Profile <span aria-hidden="true">&#8599;</span></a>
+        </div>
+      </section>
+    </template>
+    <p class="job-empty" id="jobEmpty" hidden>No jobs match your search and filters.</p>
 
   </div>
 </div>
@@ -578,7 +659,9 @@ const jobEntries = jobs.flatMap(job => {
   return [{ job, tags, search, setting: (job.work || '').split(' (', 1)[0].toLowerCase() }];
 });
 const pageSize = 25;
+const jobsBeforePromo = 7;
 const jobResults = document.getElementById('jobsContainer');
+const talentPromoTemplate = document.getElementById('talentPromoTemplate');
 const filterPanel = document.getElementById('jobFilters');
 const filterToggle = document.getElementById('toggleJobFilters');
 const clearFiltersButton = document.getElementById('clearJobFilters');
@@ -773,7 +856,16 @@ function applyFilters() {
   const pages = Math.max(1, Math.ceil(count / pageSize));
   currentJobPage = Math.max(1, Math.min(currentJobPage, pages));
   const start = (currentJobPage - 1) * pageSize;
-  jobResults.replaceChildren(...ordered.slice(start, start + pageSize).map(renderJobCard));
+  const pageJobs = ordered.slice(start, start + pageSize);
+  const promoPosition = pageJobs.length > jobsBeforePromo ? jobsBeforePromo : Math.min(Math.ceil(pageJobs.length / 2), pageJobs.length - 1);
+  const cards = document.createDocumentFragment();
+  pageJobs.forEach((entry, index) => {
+    if (index === promoPosition) {
+      cards.append(talentPromoTemplate.content.cloneNode(true));
+    }
+    cards.append(renderJobCard(entry));
+  });
+  jobResults.replaceChildren(cards);
   document.getElementById('jobCountLabel').textContent = count + ' Role' + (count !== 1 ? 's' : '');
   document.getElementById('jobEmpty').hidden = count !== 0;
   document.getElementById('jobPagination').hidden = pages === 1;

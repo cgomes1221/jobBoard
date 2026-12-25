@@ -1,10 +1,12 @@
 :root {
-  --action-accent: #b24a00;
-  --action-accent-hover: #a74100;
+  --action-accent: #087f5b;
+  --action-accent-hover: #066649;
   --action-ink: #fff;
-  --action-edge: #a74600;
-  --action-tint-light: #fff0df;
-  --action-tint-dark: #352416;
+  --action-edge: #087f5b;
+  --action-outline: #4ade80;
+  --action-highlight: #86efac;
+  --action-tint-light: #dcfce7;
+  --action-tint-dark: #173324;
 }
 
 body :is(.btn-primary, .tier-cta, .hero-apply-cta, .hero-join-btn,
@@ -26,5 +28,5 @@ body :is(.btn-primary, .tier-cta, .hero-apply-cta, .hero-join-btn,
 .access-page .auth-tab[aria-selected="true"],
 .filter-btn[aria-pressed="true"] {
   background: var(--action-tint-light);
-  color: #211306;
+  color: #10251a;
 }
