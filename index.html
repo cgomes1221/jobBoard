@@ -555,7 +555,8 @@
       </label>
       <button class="mobile-filter-button" id="toggleJobFilters" type="button" aria-expanded="false" aria-controls="jobFilters">Filters</button>
       <select class="job-sort" id="jobSort" aria-label="Sort jobs" onchange="changeJobSort()">
-        <option value="recent">Most Recent</option>
+        <option value="recent">Recently Posted</option>
+        <option value="added">New to the Board</option>
         <option value="company">Company A–Z</option>
       </select>
     </div>
@@ -573,7 +574,7 @@
         <ul class="talent-promo-benefits" role="list">
           <li><span aria-hidden="true">&#10003;</span> Free professional profile</li>
           <li><span aria-hidden="true">&#10003;</span> Private contact information</li>
-          <li><span aria-hidden="true">&#10003;</span> Receive $100 if hired through us</li>
+          <li><span aria-hidden="true">&#10003;</span> You choose which employers to respond to</li>
         </ul>
         <div class="talent-promo-actions">
           <a class="hero-join-btn" href="https://pipeline01.com/apply.html" target="_blank" rel="noopener">Let Employers Find You <span aria-hidden="true">&rarr;</span></a>
@@ -651,12 +652,13 @@ const jobCategories = [
   ['Mid-Market', /mid[ -]market/],
   ['Senior', /senior|director|principal|\bsr\b/]
 ];
-const jobEntries = jobs.flatMap(job => {
+// Imported batches are appended, so their source order records when they joined the board.
+const jobEntries = jobs.flatMap((job, addedOrder) => {
   if (!job.applyUrl) return [];
   const title = job.title.toLowerCase();
   const tags = job.tags || jobCategories.filter(([, pattern]) => pattern.test(title)).map(([label]) => label);
   const search = [job.company, job.title, job.location, job.work, job.stage, ...tags].filter(Boolean).join(' ').toLowerCase();
-  return [{ job, tags, search, setting: (job.work || '').split(' (', 1)[0].toLowerCase() }];
+  return [{ job, tags, search, addedOrder, setting: (job.work || '').split(' (', 1)[0].toLowerCase() }];
 });
 const pageSize = 25;
 const jobsBeforePromo = 7;
@@ -668,7 +670,7 @@ const clearFiltersButton = document.getElementById('clearJobFilters');
 const mobileBoard = window.matchMedia('(max-width: 768px)');
 const facetFilters = new Map();
 let currentJobPage = 1;
-let currentSort = 'recent';
+let currentSort = document.getElementById('jobSort').value;
 let currentWorkSetting = '';
 let currentSearch = '';
 
@@ -847,6 +849,7 @@ function applyFilters() {
     && facets.every(facet => entry.search.includes(facet))
     && (!currentWorkSetting || entry.setting === currentWorkSetting));
   matches.sort((a, b) => {
+    if (currentSort === 'added') return b.addedOrder - a.addedOrder;
     const dates = (b.job.postedDate || '').localeCompare(a.job.postedDate || '');
     return (currentSort === 'recent' ? dates : 0)
       || a.job.company.localeCompare(b.job.company) || a.job.title.localeCompare(b.job.title);

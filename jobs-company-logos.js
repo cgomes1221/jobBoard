@@ -162,5 +162,8 @@ const jobCompanyLogos = {
   "Samsara": "assets/images/job-companies/samsara.ico",
   "Chainguard": "assets/images/job-companies/chainguard.ico",
   "Saviynt": "assets/images/job-companies/saviynt.png",
-  "Assail": "assets/images/job-companies/assail.png"
+  "Assail": "assets/images/job-companies/assail.png",
+  "Overwatch Data": "assets/images/job-companies/overwatch-data.png",
+  "Semgrep": "assets/images/job-companies/semgrep.svg",
+  "Veeva Systems": "assets/images/job-companies/veeva-systems.ico"
 };
