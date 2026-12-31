@@ -169,5 +169,19 @@ const jobCompanyLogos = {
   "Decagon": "assets/images/job-companies/decagon.png",
   "NinjaOne": "assets/images/job-companies/ninjaone.png",
   "Grafana Labs": "assets/images/job-companies/grafana-labs.svg",
-  "OneStream": "assets/images/job-companies/onestream.png"
+  "OneStream": "assets/images/job-companies/onestream.png",
+  "Zscaler": "assets/images/job-companies/zscaler.png",
+  "Netskope": "assets/images/job-companies/netskope.png",
+  "Cloudflare": "assets/images/job-companies/cloudflare.png",
+  "Cohere": "assets/images/job-companies/cohere.png",
+  "Chamelio": "assets/images/job-companies/chamelio.png",
+  "Freshworks": "assets/images/job-companies/freshworks.ico",
+  "Appian": "assets/images/job-companies/appian.png",
+  "Veracode": "assets/images/job-companies/veracode.png",
+  "Aquant": "assets/images/job-companies/aquant.svg",
+  "Benchling": "assets/images/job-companies/benchling.png",
+  "NeuraFlash": "assets/images/job-companies/neuraflash.png",
+  "AllSpice": "assets/images/job-companies/allspice.png",
+  "InvoiceCloud": "assets/images/job-companies/invoicecloud.jpg",
+  "Arcadia": "assets/images/job-companies/arcadia.svg"
 };

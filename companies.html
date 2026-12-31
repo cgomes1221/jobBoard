@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company Directory | PIPELINE_01 Jobs</title>
+  <meta name="description" content="Explore tech employers on the PIPELINE_01 Boston sales job board and visit their official career pages.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="button-theme.css">
+  <link rel="stylesheet" href="site-navigation.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0a0a;
+      --surface: #191919;
+      --line: #393939;
+      --text: #fff;
+      --muted: #c6c6c6;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      .site-nav { animation: directory-fade 0.65s ease-out; }
+      .directory-hero { animation: directory-rise 0.8s ease-out; }
+    }
+    @keyframes directory-fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes directory-rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 Inter, sans-serif; }
+    .wrap { width: min(100% - 40px, 1120px); margin-inline: auto; }
+    header { padding-top: 12px; }
+    main { padding-block: 36px 64px; }
+    h1 { margin: 0; font: 800 36px/1.15 'Plus Jakarta Sans', sans-serif; }
+    .intro { margin: 10px 0 24px; color: var(--muted); }
+    .filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 230px); gap: 12px; }
+    .filter-field { display: grid; gap: 6px; }
+    .filters label { font-weight: 600; }
+    .filters input, .filters select {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font: 400 16px Inter, sans-serif;
+    }
+    .filters input::placeholder { color: var(--muted); }
+    :focus-visible { outline: 2px solid var(--action-outline, #4ade80); outline-offset: 2px; }
+    .company-jump {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(34px, 1fr));
+      gap: 4px;
+      margin-top: 16px;
+    }
+    .company-jump[hidden] { display: none; }
+    .company-jump > * {
+      display: grid;
+      place-items: center;
+      min-height: 36px;
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--action-highlight, #86efac);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .company-jump a:hover, .company-jump a:focus-visible { background: #253b2d; }
+    .company-jump [aria-disabled="true"] { background: transparent; color: #858585; }
+    .count { margin: 14px 0 8px; color: var(--muted); }
+    #companyList { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .company-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px 20px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .company-row[id] { scroll-margin-top: 16px; }
+    .company-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .company-logo {
+      display: grid;
+      place-items: center;
+      flex: 0 0 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: #f5f4f1;
+      color: var(--bg);
+      font-weight: 700;
+    }
+    .company-logo img { width: 28px; height: 28px; object-fit: contain; }
+    .company-name { margin: 0; font: 700 17px/1.3 'Plus Jakarta Sans', sans-serif; overflow-wrap: anywhere; }
+    .industry { margin: 2px 0 0; color: var(--muted); }
+    .company-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+    .company-actions a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 44px;
+      color: var(--text);
+      font-weight: 600;
+      text-underline-offset: 4px;
+    }
+    .company-actions .careers-link { color: var(--action-highlight, #86efac); }
+    .company-actions a:hover { text-decoration-thickness: 2px; }
+    .empty { margin-block: 18px; color: var(--muted); }
+    @media (max-width: 580px) {
+      .wrap { width: min(100% - 32px, 1120px); }
+      main { padding-top: 24px; }
+      h1 { font-size: 28px; }
+      .filters, .company-row { grid-template-columns: minmax(0, 1fr); }
+      .company-row { gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap site-nav" aria-label="Job board navigation">
+      <span class="site-nav-brand">PIPELINE_01</span>
+      <div class="site-nav-tabs">
+        <a class="site-nav-item" href="./index.html">Jobs</a>
+        <span class="site-nav-item" aria-current="page">Companies</span>
+      </div>
+      <a class="site-nav-talent" href="https://pipeline01.com/apply.html" target="_blank" rel="noopener">Talent Network</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="directory-hero">
+      <h1>Company Directory</h1>
+      <p class="intro">Explore employers on the Boston-area job board and visit their official careers pages.</p>
+    </div>
+    <div class="filters">
+      <div class="filter-field">
+        <label for="companySearch">Search companies</label>
+        <input id="companySearch" type="search" placeholder="Company or industry">
+      </div>
+      <div class="filter-field">
+        <label for="companyIndustry">Industry</label>
+        <select id="companyIndustry"><option value="">All industries</option></select>
+      </div>
+    </div>
+    <nav class="company-jump" id="companyJump" aria-label="Jump to companies by initial" hidden></nav>
+    <p class="count" id="companyCount" aria-live="polite"></p>
+    <ul id="companyList" role="list"></ul>
+    <p class="empty" id="companyEmpty" hidden>No companies match your search.</p>
+    <noscript><p>Enable JavaScript to browse the company directory.</p></noscript>
+  </main>
+  <script src="jobs-company-logos.js"></script>
+  <script src="jobs-imported.js"></script>
+  <script src="company-directory.js"></script>
+  <script>
+    const boardJobs = typeof importedJobs === 'undefined' ? [] : importedJobs;
+    const employers = companyDirectory.rows(boardJobs, typeof generatedCompanyCareers === 'undefined' ? {} : generatedCompanyCareers);
+    const listedCompanies = new Set(boardJobs.filter(job => job.applyUrl).map(job => job.company));
+    const search = document.getElementById('companySearch');
+    const industry = document.getElementById('companyIndustry');
+    const companyJump = document.getElementById('companyJump');
+    const companyList = document.getElementById('companyList');
+    const companyCount = document.getElementById('companyCount');
+    const companyEmpty = document.getElementById('companyEmpty');
+
+    for (const category of [...new Set(employers.map(([, category]) => category).filter(Boolean))].sort()) {
+      industry.add(new Option(category, category));
+    }
+
+    function element(tag, className, label) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (label) node.textContent = label;
+      return node;
+    }
+
+    function companyRow([name, category, careersUrl, aliases = [], listedLogo]) {
+      const row = element('li', 'company-row');
+      const info = element('div', 'company-info');
+      const logo = element('span', 'company-logo');
+      logo.setAttribute('aria-hidden', 'true');
+      const initials = name.split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase();
+      const logoUrl = listedLogo || (typeof jobCompanyLogos === 'undefined' ? '' : jobCompanyLogos[name]);
+      if (logoUrl) {
+        const img = element('img');
+        img.alt = '';
+        img.width = 28;
+        img.height = 28;
+        img.loading = 'lazy';
+        img.addEventListener('error', () => { logo.textContent = initials; }, { once: true });
+        img.src = logoUrl;
+        logo.append(img);
+      } else {
+        logo.textContent = initials;
+      }
+      const detail = element('div');
+      detail.append(element('h2', 'company-name', name));
+      if (category) detail.append(element('p', 'industry', category));
+      info.append(logo, detail);
+
+      const actions = element('div', 'company-actions');
+      if (careersUrl) {
+        const careers = element('a', 'careers-link', 'Careers Page');
+        careers.href = careersUrl;
+        careers.target = '_blank';
+        careers.rel = 'noopener';
+        careers.setAttribute('aria-label', name + ' careers page (opens in a new tab)');
+        const arrow = element('span', '', '\u2197');
+        arrow.setAttribute('aria-hidden', 'true');
+        careers.append(arrow);
+        actions.append(careers);
+      }
+      if ([name, ...aliases].some(company => listedCompanies.has(company))) {
+        const roles = element('a', '', 'View Open Roles');
+        const filters = new URLSearchParams({ company: name });
+        for (const alias of aliases) filters.append('company', alias);
+        roles.href = './index.html?' + filters + '#jobListHeader';
+        roles.setAttribute('aria-label', 'View open roles at ' + name);
+        actions.append(roles);
+      }
+      row.append(info, actions);
+      return row;
+    }
+
+    function jumpId(initial) {
+      return 'companies-' + (initial === '#' ? 'other' : initial);
+    }
+
+    function renderCompanyJump(initials) {
+      const links = [...'#ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(initial => {
+        const available = initials.has(initial);
+        const item = element(available ? 'a' : 'span', '', initial);
+        if (available) {
+          item.href = '#' + jumpId(initial);
+          item.setAttribute('aria-label', initial === '#'
+            ? 'Jump to companies starting with a number or symbol'
+            : 'Jump to companies starting with ' + initial);
+        } else {
+          item.setAttribute('aria-disabled', 'true');
+        }
+        return item;
+      });
+      companyJump.replaceChildren(...links);
+      companyJump.hidden = initials.size === 0;
+    }
+
+    function renderCompanies() {
+      const query = search.value.trim().toLowerCase();
+      const category = industry.value;
+      const matches = employers.filter(([name, group, , aliases = []]) => (!category || group === category)
+        && [name, group, ...aliases].join(' ').toLowerCase().includes(query));
+      const initials = new Set();
+      const rows = matches.map(company => {
+        const row = companyRow(company);
+        const first = company[0].normalize('NFD').charAt(0).toUpperCase();
+        const initial = /^[A-Z]$/.test(first) ? first : '#';
+        if (!initials.has(initial)) {
+          row.id = jumpId(initial);
+          row.tabIndex = -1;
+          initials.add(initial);
+        }
+        return row;
+      });
+      companyList.replaceChildren(...rows);
+      renderCompanyJump(initials);
+      companyCount.textContent = matches.length + (matches.length === 1 ? ' company' : ' companies');
+      companyList.hidden = matches.length === 0;
+      companyEmpty.hidden = matches.length !== 0;
+    }
+    search.addEventListener('input', renderCompanies);
+    industry.addEventListener('change', renderCompanies);
+    renderCompanies();
+  </script>
+</body>
+</html>
