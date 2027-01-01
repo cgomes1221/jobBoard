@@ -90,14 +90,30 @@
     .company-jump a:hover, .company-jump a:focus-visible { background: #253b2d; }
     .company-jump [aria-disabled="true"] { background: transparent; color: #858585; }
     .count { margin: 14px 0 8px; color: var(--muted); }
-    #companyList { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-    .company-row {
+    #companyList {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 10px 20px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    #companyList[hidden] { display: none; }
+    .company-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      min-height: 124px;
+      padding: 16px 16px 8px;
+      border: 1px solid #292929;
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+    }
+    .company-row:hover, .company-row:focus-within {
+      border-color: var(--line);
+      background: #202020;
     }
     .company-row[id] { scroll-margin-top: 16px; }
     .company-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -112,20 +128,28 @@
       font-weight: 700;
     }
     .company-logo img { width: 28px; height: 28px; object-fit: contain; }
-    .company-name { margin: 0; font: 700 17px/1.3 'Plus Jakarta Sans', sans-serif; overflow-wrap: anywhere; }
-    .industry { margin: 2px 0 0; color: var(--muted); }
-    .company-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+    .company-name { margin: 0; font: 700 16px/1.3 'Plus Jakarta Sans', sans-serif; overflow-wrap: anywhere; }
+    .industry { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+    .company-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 16px;
+      margin-top: auto;
+    }
     .company-actions a {
       display: inline-flex;
       align-items: center;
       gap: 5px;
       min-height: 44px;
       color: var(--text);
+      font-size: 13px;
       font-weight: 600;
       text-underline-offset: 4px;
     }
     .company-actions .careers-link { color: var(--action-highlight, #86efac); }
     .company-actions a:hover { text-decoration-thickness: 2px; }
+    .company-no-roles { color: var(--muted); font-size: 13px; }
     .empty { margin-block: 18px; color: var(--muted); }
     @media (max-width: 768px) {
       .directory-hero-layout { min-height: 324px; padding: 12px 20px 24px; }
@@ -137,8 +161,7 @@
     }
     @media (max-width: 580px) {
       .wrap { width: min(100% - 32px, 1120px); }
-      .filters, .company-row { grid-template-columns: minmax(0, 1fr); }
-      .company-row { gap: 4px; }
+      .filters { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 360px) {
       .directory-hero-layout { padding-inline: 12px; }
@@ -186,7 +209,10 @@
   <script>
     const boardJobs = typeof importedJobs === 'undefined' ? [] : importedJobs;
     const employers = companyDirectory.rows(boardJobs, typeof generatedCompanyCareers === 'undefined' ? {} : generatedCompanyCareers);
-    const listedCompanies = new Set(boardJobs.filter(job => job.applyUrl).map(job => job.company));
+    const roleCounts = new Map();
+    for (const { company, applyUrl } of boardJobs) {
+      if (applyUrl) roleCounts.set(company, (roleCounts.get(company) || 0) + 1);
+    }
     const search = document.getElementById('companySearch');
     const industry = document.getElementById('companyIndustry');
     const companyJump = document.getElementById('companyJump');
@@ -241,13 +267,17 @@
         careers.append(arrow);
         actions.append(careers);
       }
-      if ([name, ...aliases].some(company => listedCompanies.has(company))) {
-        const roles = element('a', '', 'View Open Roles');
-        const filters = new URLSearchParams({ company: name });
-        for (const alias of aliases) filters.append('company', alias);
+      const companyNames = [...new Set([name, ...aliases])];
+      const roleCount = companyNames.reduce((total, company) => total + (roleCounts.get(company) || 0), 0);
+      const roleLabel = `${roleCount} open ${roleCount === 1 ? 'role' : 'roles'}`;
+      if (roleCount) {
+        const roles = element('a', 'company-role-count', roleLabel);
+        const filters = new URLSearchParams(companyNames.map(company => ['company', company]));
         roles.href = './index.html?' + filters + '#jobListHeader';
-        roles.setAttribute('aria-label', 'View open roles at ' + name);
+        roles.setAttribute('aria-label', `View ${roleLabel} at ${name}`);
         actions.append(roles);
+      } else {
+        actions.append(element('span', 'company-no-roles', roleLabel));
       }
       row.append(info, actions);
       return row;
