@@ -5,14 +5,15 @@
   min-width: 0;
   padding: 4px 12px;
   border: 1px solid #484848;
-  border-radius: 8px;
+  border-radius: 14px;
   background: #141414;
   color: #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.36), 0 12px 28px rgba(0, 0, 0, 0.5);
 }
 
 .site-nav-brand {
   color: inherit;
-  font: 500 15px 'IBM Plex Mono', monospace;
+  font: 700 15px 'Plus Jakarta Sans', sans-serif;
   text-decoration: none;
 }
 
@@ -26,10 +27,12 @@
   padding: 6px 10px;
   border-radius: 6px;
   color: #d3d2cf;
-  font: 500 13px/1.35 'IBM Plex Mono', monospace;
+  font: 500 13px/1.35 'Plus Jakarta Sans', sans-serif;
   text-align: center;
   text-decoration: none;
 }
+
+.site-nav-item { font-size: 14px; font-weight: 600; }
 
 .site-nav-item[aria-current="page"] {
   color: #fff;
@@ -45,8 +48,8 @@
   border-radius: 8px;
   background: color-mix(in srgb, var(--action-tint-dark, #173324) 60%, transparent);
   color: var(--action-ink, #fff);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
 }
 .site-nav-item:hover { color: #fff; }
 .site-nav-talent:hover {
@@ -61,6 +64,7 @@
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 2px 4px;
     padding: 8px;
+    border-radius: 12px;
   }
   .site-nav-brand { grid-column: 1 / -1; justify-self: start; padding: 3px 8px; }
   .site-nav-tabs { flex-wrap: wrap; }

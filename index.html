@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Boston Tech Sales Jobs | PIPELINE_01</title>
 <meta name="description" content="Browse Boston-area tech sales jobs with direct links to employer postings.">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=IBM+Plex+Mono:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Mono:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --black:     #0a0a0a;
@@ -46,38 +46,40 @@
     display: grid;
     grid-template-rows: auto 1fr;
     min-height: 360px;
-    padding: 12px 24px 36px;
+    padding: 12px 24px 30px;
     max-width: 1200px;
     margin: 0 auto;
     text-align: center;
   }
   .hero > * { animation: fadeUp 0.55s ease-out both; }
-  .hero-copy { align-self: center; }
-  .hero-eyebrow {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    color: rgba(255,255,255,0.88);
-    margin-bottom: 12px;
+  .hero-intro {
+    align-self: center;
+    display: grid;
+    grid-template-columns: minmax(0, 620px) minmax(212px, 1fr);
+    align-items: center;
+    gap: 10px 48px;
+    padding-block: 20px;
+    padding-inline: 24px;
+    text-align: left;
   }
   .hero-headline {
+    grid-column: 1;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 60px;
-    font-weight: 800;
+    font-size: 42px;
+    font-weight: 700;
     letter-spacing: 0;
-    line-height: 1.05;
-    max-width: 780px;
-    margin: 0 auto;
+    line-height: 1.16;
+    max-width: 620px;
+    margin: 0;
     text-wrap: balance;
   }
-  .hero-sub {
+  .hero-subheading {
+    grid-column: 1;
     max-width: 620px;
-    margin: 14px auto 0;
-    font-size: 18px;
-    font-weight: 500;
+    color: var(--white);
+    font-size: 14px;
     line-height: 1.55;
-    color: rgba(255,255,255,0.96);
-    text-wrap: balance;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
   }
   .hero-join-btn,
   .talent-promo-example-link {
@@ -280,10 +282,20 @@
   .job-list-header {
     padding: 18px 32px;
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    grid-template-columns: fit-content(156px) minmax(0, 1fr) max-content;
     align-items: center;
     gap: 16px;
     background: var(--white);
+  }
+  .job-list-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+  }
+  .job-update-note {
+    color: var(--board-muted);
+    font: 500 11px/1.4 'Inter', sans-serif;
   }
   .job-count {
     font-family: 'IBM Plex Mono', monospace;
@@ -503,10 +515,12 @@
   .mobile-filter-button, .mobile-filter-actions { display: none; }
   @media (max-width: 768px) {
     .talent-promo-actions { grid-template-columns: minmax(0, 1fr); }
-    .hero-shell .hero { padding: 12px 20px 28px; }
-    .hero-eyebrow { margin-bottom: 8px; }
-    .hero-headline { font-size: 38px; }
-    .hero-sub { margin-top: 8px; }
+    .hero-shell .hero { min-height: 324px; padding: 12px 20px 24px; }
+    .hero-intro {
+      grid-template-columns: minmax(0, 1fr);
+      padding-inline: 0;
+    }
+    .hero-headline { font-size: 34px; }
     .board-layout { width: calc(100% - 24px); margin-top: 20px; grid-template-columns: minmax(0, 1fr); }
     .sidebar { padding: 16px 20px 20px; }
     .board-layout .sidebar-opt { min-height: 44px; font-size: 13px; }
@@ -531,12 +545,11 @@
     footer { margin-top: 24px; flex-direction: column; gap: 14px; padding: 20px; }
   }
   @media (min-width: 600px) and (max-width: 768px) {
-    .hero-shell .hero { min-height: 300px; }
+    .hero-shell .hero { min-height: 280px; }
   }
   @media (max-width: 360px) {
     .hero-shell .hero { padding-inline: 12px; }
-    .hero-headline { font-size: 34px; }
-    .hero-sub { font-size: 16px; }
+    .hero-headline { font-size: 30px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -558,10 +571,9 @@
       </div>
       <a class="site-nav-talent" href="https://pipeline01.com/apply.html" target="_blank" rel="noopener">Talent Network</a>
     </nav>
-    <div class="hero-copy">
-      <div class="hero-eyebrow">Updated daily</div>
-      <h1 class="hero-headline">Boston Tech Sales Jobs</h1>
-      <p class="hero-sub">Find roles directly from employer career pages, days before they reach LinkedIn or Indeed.</p>
+    <div class="hero-intro">
+      <h1 class="hero-headline">We help people find jobs in Massachusetts</h1>
+      <p class="hero-subheading">Find roles directly from employer career pages, days before they reach LinkedIn or Indeed.</p>
     </div>
   </div>
 </div>
@@ -613,7 +625,10 @@
   <!-- JOB LIST -->
   <div class="job-list">
     <div class="job-list-header" id="jobListHeader" tabindex="-1">
-      <div class="job-count" id="jobCountLabel" aria-live="polite"></div>
+      <div class="job-list-status">
+        <span class="job-count" id="jobCountLabel" aria-live="polite"></span>
+        <span class="job-update-note">Updated daily</span>
+      </div>
       <label class="search-wrap">
         <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <input class="search-input" id="jobSearch" type="search" aria-label="Search jobs or companies" placeholder="Search jobs or companies" oninput="filterJobs()">
